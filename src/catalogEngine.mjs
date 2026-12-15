@@ -33,6 +33,7 @@ export function searchCatalogSuites({ suiteId, keyword, engineCode } = {}) {
     catalog_version: cat.catalog_version,
     total_suites: cat.total_suites,
     matching_engines_count: entries.length,
+    live_data_and_bridge_engines: cat.live_data_and_bridge_engines || [],
     suites: cat.suites,
     engines: entries.map((e) => ({
       engine_code: e.engine_code,

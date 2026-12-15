@@ -82,3 +82,11 @@ export async function runCloudDolForm5500Screen(params = {}) {
 export async function runCloudTrialBalanceBridge(params = {}) {
   return await postCloudEndpoint('/v1/ledger/trial-balance-bridge', params);
 }
+
+export async function runCloudCrossEngineWorkpaper(params = {}) {
+  return await postCloudEndpoint('/v1/cross-engine/auto-workpaper', params);
+}
+
+export async function runCloudLiveGovRadar(params = {}) {
+  return await postCloudEndpoint('/v1/gov-radar/query', params);
+}

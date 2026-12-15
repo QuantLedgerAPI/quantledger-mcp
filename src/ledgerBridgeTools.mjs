@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { runCloudTrialBalanceBridge } from './cloudComputeClient.mjs';
+import { runCloudCrossEngineWorkpaper, runCloudLiveGovRadar, runCloudTrialBalanceBridge } from './cloudComputeClient.mjs';
 
 function parseMoney(val) {
   if (val === null || val === undefined || typeof val === 'boolean') return 0;
@@ -87,6 +87,61 @@ export function registerLedgerBridgeTools(server) {
     },
     async (params) => {
       const res = await runCloudTrialBalanceBridge(params);
+      return {
+        isError: Boolean(res?.isError),
+        content: [{ type: 'text', text: JSON.stringify(res, null, 2) }],
+      };
+    }
+  );
+
+  server.registerTool(
+    'auto_generate_company_workpaper_cross_engine',
+    {
+      title: '1-Click Company, Ticker, EIN, Bank, Nonprofit or HTS -> Auto-Workpaper (Cloud REST)',
+      description:
+        'Accepts a single Company Name, Stock Ticker, 9-Digit EIN, FDIC Bank Name/CERT, IRS Form 990 Nonprofit, Federal Contractor, or USITC HTS Tariff Code (plus optional QuickBooks/Xero CSV for private firms), auto-hydrates verified figures across SEC 10-K XBRL, FDIC Call Reports, DOL Form 5500, IRS Form 990, SEC Form D, USAspending, USITC HTS & KYB/OFAC watchlists, and executes the optimal BI-01..BI-73 CPU solver ($0.00 billed if no filing exists).',
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+      inputSchema: {
+        company_ticker_ein_or_name: z.string().default('CAT').describe('Company Name, Stock Ticker (CAT, AAPL), 9-Digit EIN, FDIC Bank Name/CERT, Nonprofit, or HTS Code (7208.10).'),
+        engine_code: z.string().default('AUTO').describe('AUTO (picks best report from detected public filings) or explicit BI-01..BI-73.'),
+        jurisdiction: z.string().default('DE').describe('Fallback 2-letter US State, DC, Territory, or US code.'),
+        naics_or_sic: z.string().default('').describe('Optional 6-digit NAICS or 4-digit SIC override.'),
+        raw_ledger_data: z.any().optional().describe('Optional QuickBooks/Xero Trial Balance CSV/JSON for private non-filing companies.'),
+        structured_inputs: z.record(z.any()).default({}).describe('Optional explicit parameter overrides.'),
+      },
+    },
+    async (params) => {
+      const res = await runCloudCrossEngineWorkpaper(params);
+      return {
+        isError: Boolean(res?.isError),
+        content: [{ type: 'text', text: JSON.stringify(res, null, 2) }],
+      };
+    }
+  );
+
+  server.registerTool(
+    'query_live_us_gov_regulatory_tariff_and_bank_radar',
+    {
+      title: 'Query Live US .gov FDIC Bank Health, USITC Tariffs, BLS Inflation, Form 990 & FDA/CFPB Radar (Cloud REST)',
+      description:
+        'Queries official live U.S. federal APIs across 8 domains: fdic_bank_health (FDIC Call Reports & Tier-1 capital), usitc_tariffs (10-digit HTS duties + Ch. 99 surcharges), bls_cost_inflation (NAICS PPI & hourly wage YoY %), propublica_form_990 (IRS Form 990 nonprofit financials), usaspending_contracts (federal awards), fda_cfpb_watch (FDA recalls + CFPB complaints), cms_nppes_healthcare, and federal_register_radar.',
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+      inputSchema: {
+        domain: z.enum([
+          'fdic_bank_health',
+          'usitc_tariffs',
+          'bls_cost_inflation',
+          'propublica_form_990',
+          'usaspending_contracts',
+          'fda_cfpb_watch',
+          'cms_nppes_healthcare',
+          'federal_register_radar',
+        ]).default('fdic_bank_health').describe('Official .gov radar domain to query.'),
+        query: z.string().default('EagleBank').describe('Entity name, FDIC CERT, 9-digit EIN, HTS tariff code/commodity, NAICS/sector, or rulemaking keyword.'),
+      },
+    },
+    async (params) => {
+      const res = await runCloudLiveGovRadar(params);
       return {
         isError: Boolean(res?.isError),
         content: [{ type: 'text', text: JSON.stringify(res, null, 2) }],

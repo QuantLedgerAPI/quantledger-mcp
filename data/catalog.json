@@ -1,11 +1,89 @@
 {
-  "catalog_version": "2.9.2",
+  "catalog_version": "2.9.5",
   "air_gap_certified": true,
   "total_suites": 10,
   "total_engines": 73,
   "total_domain_laws": 292,
   "total_us_jurisdictions": 57,
   "total_federal_benchmark_rates": 24,
+  "total_live_data_and_bridge_engines": 10,
+  "live_data_and_bridge_engines": [
+    {
+      "engine_id": "CROSS-AUTO",
+      "title": "1-Click Cross-Engine Public-Filing & ERP Auto-Workpaper Router",
+      "endpoint": "/v1/cross-engine/auto-workpaper",
+      "xlsx_endpoint": "/v1/cross-engine/auto-workpaper/export-xlsx",
+      "primary_sources": "SEC 10-K XBRL, FDIC BankFind, DOL Form 5500, IRS Form 990, SEC Form D, USAspending, USITC HTS, BLS, KYB/OFAC & QuickBooks/Xero CSV",
+      "universe_coverage_scope": "Covers 100% of reported SEC 10-K public issuers (~6,500), FDIC-insured banks (~4,500+), IRS Form 990 e-filed nonprofits (~1.8M), DOL Form 5500 Schedule H/I retirement plans (121,374), SEC Form D private raisers (~35,000/yr), and federal prime contractors; private non-filing firms (~97% of ~33M US businesses) require QuickBooks/Xero CSV input."
+    },
+    {
+      "engine_id": "SEC-10K-XBRL",
+      "title": "SEC EDGAR Form 10-K XBRL, Normalized EBITDA & Verbatim Debt Covenants",
+      "endpoint": "/v1/sec-edgar/10k-xbrl-ebitda-and-covenants",
+      "primary_sources": "SEC EDGAR Submissions, XBRL CompanyFacts & Primary 10-K HTML",
+      "universe_coverage_scope": "100% of SEC reporting public companies (~6,500 active 10-K/20-F registrants)."
+    },
+    {
+      "engine_id": "DOL-FORM-5500",
+      "title": "DOL EBSA Form 5500 CPA Audit, ERISA Sec. 408(b)(2) Fee & Bond Screener",
+      "endpoint": "/v1/dol-ebsa/form-5500-audit-screen",
+      "xlsx_endpoint": "/v1/dol-ebsa/form-5500-audit-screen/export-xlsx",
+      "primary_sources": "Official U.S. DOL EBSA EFAST2 FOIA Form 5500 & Schedule H/I",
+      "universe_coverage_scope": "121,374 Schedule H/I funded retirement plans (~15% financial-schedule subset of ~800K+ total Form 5500/5500-SF filings)."
+    },
+    {
+      "engine_id": "SEC-FORM-D",
+      "title": "SEC EDGAR Form D Recently Funded Startups, Verified Domains & 409A Triggers",
+      "endpoint": "/v1/sec-edgar/form-d-private-raises",
+      "xlsx_endpoint": "/v1/sec-edgar/form-d-private-raises/export-xlsx",
+      "primary_sources": "SEC EDGAR Form D & D/A XML (`primary_doc.xml`)",
+      "universe_coverage_scope": "100% of Regulation D 506(b)/506(c)/504 private exempt offerings (~35,000 filings/yr; excludes non-Reg D bootstrapped firms)."
+    },
+    {
+      "engine_id": "KYB-OFAC-CSL",
+      "title": "Batch US KYB, OFAC Sanctions, Commerce BIS, ITAR & HHS OIG Exclusions Screener",
+      "endpoint": "/v1/kyb/batch-screen",
+      "xlsx_endpoint": "/v1/kyb/batch-screen/export-xlsx",
+      "primary_sources": "12 U.S. Consolidated Screening Lists (`data.trade.gov`), Treasury OFAC SDN, HHS OIG LEIE & SEC EDGAR",
+      "universe_coverage_scope": "138,492+ official U.S. federal sanctions, export-control, and healthcare exclusion records."
+    },
+    {
+      "engine_id": "FDIC-BANK-HEALTH",
+      "title": "FDIC BankFind Call Reports, Capital Ratios & Qualified Custodian Check",
+      "endpoint": "/v1/gov-radar/fdic_bank_health",
+      "primary_sources": "Official FDIC BankFind Suite Institutions & Call Report Financials API",
+      "universe_coverage_scope": "100% of FDIC-insured commercial banks and savings institutions (~4,500+ active charters; excludes NCUA credit unions)."
+    },
+    {
+      "engine_id": "IRS-FORM-990",
+      "title": "IRS Form 990 Tax-Exempt Nonprofit Financials & Public Support Lookup",
+      "endpoint": "/v1/gov-radar/propublica_form_990",
+      "primary_sources": "IRS Form 990 / 990-EZ / 990-PF via ProPublica Nonprofit Explorer API v2",
+      "universe_coverage_scope": "~1.8M IRS tax-exempt 501(c) organizations (excludes religious congregations exempt from Form 990 filing)."
+    },
+    {
+      "engine_id": "USITC-HTS-TARIFFS",
+      "title": "USITC 10-Digit Harmonized Tariff Schedule (HTS) & Chapter 99 Duty Lookup",
+      "endpoint": "/v1/gov-radar/usitc_tariffs",
+      "primary_sources": "Official U.S. International Trade Commission (USITC) REST API",
+      "universe_coverage_scope": "100% of active U.S. Harmonized Tariff Schedule headings, 8-digit rates, and Chapter 99 footnotes."
+    },
+    {
+      "engine_id": "BLS-PPI-WAGE-INFLATION",
+      "title": "BLS v2 NAICS Producer Price Index (PPI) & Sector Hourly Wage Escalation",
+      "endpoint": "/v1/gov-radar/bls_cost_inflation",
+      "primary_sources": "Official U.S. Bureau of Labor Statistics (BLS) Public API v2",
+      "universe_coverage_scope": "18 curated U.S. industrial input PPI, construction, freight, healthcare, and CES hourly wage series + CPI-U."
+    },
+    {
+      "engine_id": "ERP-LEDGER-BRIDGE",
+      "title": "QuickBooks Online, Xero & NetSuite Trial-Balance-to-Solver Bridge",
+      "endpoint": "/v1/ledger/trial-balance-bridge",
+      "xlsx_endpoint": "/v1/ledger/trial-balance-bridge/export-xlsx",
+      "primary_sources": "Caller-supplied QuickBooks CSV/JSON, Xero CSV/JSON, or NetSuite Trial Balance (stateless RAM)",
+      "universe_coverage_scope": "Covers private non-filing US companies when Trial Balance CSV or MCP JSON is supplied."
+    }
+  ],
   "suites": [
     {
       "suite_id": "suite-01",
@@ -4683,7 +4761,7 @@
     },
     "AR": {
       "jurisdiction_code": "AR",
-      "corporate_or_statutory_tax_rate": 0.053,
+      "corporate_or_statutory_tax_rate": 0.043,
       "apportionment_formula": "single_sales",
       "regional_labor_premium_multiplier": 0.005
     },
@@ -4732,12 +4810,12 @@
     "FL": {
       "jurisdiction_code": "FL",
       "corporate_or_statutory_tax_rate": 0.055,
-      "apportionment_formula": "single_sales",
+      "apportionment_formula": "double_weighted_sales",
       "regional_labor_premium_multiplier": 0.01
     },
     "GA": {
       "jurisdiction_code": "GA",
-      "corporate_or_statutory_tax_rate": 0.0575,
+      "corporate_or_statutory_tax_rate": 0.0539,
       "apportionment_formula": "single_sales",
       "regional_labor_premium_multiplier": 0.01
     },
@@ -4761,7 +4839,7 @@
     },
     "ID": {
       "jurisdiction_code": "ID",
-      "corporate_or_statutory_tax_rate": 0.058,
+      "corporate_or_statutory_tax_rate": 0.0569,
       "apportionment_formula": "single_sales",
       "regional_labor_premium_multiplier": 0.005
     },
@@ -4779,7 +4857,7 @@
     },
     "KS": {
       "jurisdiction_code": "KS",
-      "corporate_or_statutory_tax_rate": 0.07,
+      "corporate_or_statutory_tax_rate": 0.065,
       "apportionment_formula": "three_factor",
       "regional_labor_premium_multiplier": 0.005
     },
@@ -4846,7 +4924,7 @@
     "MT": {
       "jurisdiction_code": "MT",
       "corporate_or_statutory_tax_rate": 0.0675,
-      "apportionment_formula": "single_sales",
+      "apportionment_formula": "double_weighted_sales",
       "regional_labor_premium_multiplier": 0.005
     },
     "NC": {
@@ -4863,7 +4941,7 @@
     },
     "NE": {
       "jurisdiction_code": "NE",
-      "corporate_or_statutory_tax_rate": 0.0584,
+      "corporate_or_statutory_tax_rate": 0.052,
       "apportionment_formula": "single_sales",
       "regional_labor_premium_multiplier": 0.005
     },
@@ -4875,7 +4953,7 @@
     },
     "NJ": {
       "jurisdiction_code": "NJ",
-      "corporate_or_statutory_tax_rate": 0.09,
+      "corporate_or_statutory_tax_rate": 0.115,
       "apportionment_formula": "single_sales",
       "regional_labor_premium_multiplier": 0.02
     },
@@ -4888,7 +4966,7 @@
     "NV": {
       "jurisdiction_code": "NV",
       "corporate_or_statutory_tax_rate": 0.0,
-      "apportionment_formula": "none",
+      "apportionment_formula": "commerce_gross_receipts",
       "regional_labor_premium_multiplier": 0.01
     },
     "NY": {
@@ -4900,7 +4978,7 @@
     "OH": {
       "jurisdiction_code": "OH",
       "corporate_or_statutory_tax_rate": 0.0,
-      "apportionment_formula": "none",
+      "apportionment_formula": "commercial_activity_tax",
       "regional_labor_premium_multiplier": 0.005
     },
     "OK": {
@@ -4924,7 +5002,7 @@
     "PR": {
       "jurisdiction_code": "PR",
       "corporate_or_statutory_tax_rate": 0.375,
-      "apportionment_formula": "single_sales",
+      "apportionment_formula": "three_factor",
       "regional_labor_premium_multiplier": 0.0
     },
     "RI": {
@@ -4953,8 +5031,8 @@
     },
     "TX": {
       "jurisdiction_code": "TX",
-      "corporate_or_statutory_tax_rate": 0.0075,
-      "apportionment_formula": "single_sales",
+      "corporate_or_statutory_tax_rate": 0.0,
+      "apportionment_formula": "franchise_margin_tax",
       "regional_labor_premium_multiplier": 0.005
     },
     "US": {
@@ -4972,7 +5050,7 @@
     "VA": {
       "jurisdiction_code": "VA",
       "corporate_or_statutory_tax_rate": 0.06,
-      "apportionment_formula": "double_sales",
+      "apportionment_formula": "single_sales",
       "regional_labor_premium_multiplier": 0.015
     },
     "VI": {
@@ -4990,7 +5068,7 @@
     "WA": {
       "jurisdiction_code": "WA",
       "corporate_or_statutory_tax_rate": 0.0,
-      "apportionment_formula": "none",
+      "apportionment_formula": "b_and_o_gross_receipts",
       "regional_labor_premium_multiplier": 0.02
     },
     "WI": {
@@ -5017,11 +5095,11 @@
       "parameter_key": "BLS_CPI_U_INDEX",
       "category": "Macroeconomic Inflation & Wage Indexing",
       "label": "U.S. Bureau of Labor Statistics All-Urban Consumers Price Index (CPI-U)",
-      "current_value": "337.511",
-      "numeric_value": 337.511,
+      "current_value": "336.040",
+      "numeric_value": 336.04,
       "unit_type": "index",
       "source_agency": "U.S. Bureau of Labor Statistics",
-      "effective_period": "BLS Official Release (October 2026)",
+      "effective_period": "BLS Official Release (November 2026)",
       "statutory_citation": "29 U.S.C. \u00a7 2; BLS Series CUUR0000SA0",
       "applicable_engines": [
         "BI-01",
@@ -5301,11 +5379,11 @@
       "parameter_key": "FED_FUNDS_EFFECTIVE",
       "category": "Monetary & Credit Reference Rates",
       "label": "Effective Federal Funds Rate (NY Fed Official EFFR)",
-      "current_value": "3.88%",
-      "numeric_value": 0.0388,
+      "current_value": "4.14%",
+      "numeric_value": 0.0414,
       "unit_type": "rate_decimal",
       "source_agency": "Federal Reserve Bank of New York",
-      "effective_period": "NY Fed Official EFFR (2026-11-20)",
+      "effective_period": "NY Fed Official EFFR (2026-12-11)",
       "statutory_citation": "Federal Reserve H.15 / FOMC Target Corridor",
       "applicable_engines": [
         "BI-01",
@@ -5493,11 +5571,11 @@
       "parameter_key": "IRC_382_LT_TAX_EXEMPT_RATE",
       "category": "National IRC Corporate Tax",
       "label": "IRC \u00a7 382 Long-Term Tax-Exempt NOL Ownership-Shift Limitation Rate",
-      "current_value": "3.68%",
-      "numeric_value": 0.0368,
+      "current_value": "3.64%",
+      "numeric_value": 0.0364,
       "unit_type": "rate_decimal",
       "source_agency": "Internal Revenue Service",
-      "effective_period": "Treasury Long-Term AFR Tax-Exempt Equivalent (11/23/2026)",
+      "effective_period": "Treasury Long-Term AFR Tax-Exempt Equivalent (12/14/2026)",
       "statutory_citation": "26 U.S.C. \u00a7 382(f); IRS Monthly AFR Revenue Ruling",
       "applicable_engines": [
         "BI-44",
@@ -5511,11 +5589,11 @@
       "parameter_key": "PRIME_RATE",
       "category": "Monetary & Credit Reference Rates",
       "label": "U.S. Wall Street Prime Commercial Lending Rate (FOMC Upper Target + 300 bps)",
-      "current_value": "7.00%",
-      "numeric_value": 0.07,
+      "current_value": "7.25%",
+      "numeric_value": 0.0725,
       "unit_type": "rate_decimal",
       "source_agency": "Board of Governors of the Federal Reserve System",
-      "effective_period": "FOMC Upper Target 4.00% + 300 bps (2026-11-20)",
+      "effective_period": "FOMC Upper Target 4.25% + 300 bps (2026-12-11)",
       "statutory_citation": "Federal Reserve H.15 Selected Interest Rates",
       "applicable_engines": [
         "BI-01",
@@ -5570,11 +5648,11 @@
       "parameter_key": "SOFR_BENCHMARK",
       "category": "Monetary & Credit Reference Rates",
       "label": "Secured Overnight Financing Rate (NY Fed Official Overnight SOFR)",
-      "current_value": "3.92%",
-      "numeric_value": 0.0392,
+      "current_value": "4.13%",
+      "numeric_value": 0.0413,
       "unit_type": "rate_decimal",
       "source_agency": "Federal Reserve Bank of New York",
-      "effective_period": "NY Fed Official Release (2026-11-20)",
+      "effective_period": "NY Fed Official Release (2026-12-11)",
       "statutory_citation": "Federal Reserve Bank of New York / ARRC Commercial Credit Standard",
       "applicable_engines": [
         "BI-01",
@@ -5595,11 +5673,11 @@
       "parameter_key": "US_10YR_TREASURY",
       "category": "Monetary & Credit Reference Rates",
       "label": "U.S. 10-Year Treasury Constant Maturity Risk-Free Yield",
-      "current_value": "4.92%",
-      "numeric_value": 0.0492,
+      "current_value": "4.86%",
+      "numeric_value": 0.0486,
       "unit_type": "rate_decimal",
       "source_agency": "U.S. Department of the Treasury",
-      "effective_period": "U.S. Treasury Par Curve (11/23/2026)",
+      "effective_period": "U.S. Treasury Par Curve (12/14/2026)",
       "statutory_citation": "U.S. Department of the Treasury Daily Par Yield Curve",
       "applicable_engines": [
         "BI-01",
@@ -5681,11 +5759,11 @@
       "parameter_key": "US_2YR_TREASURY",
       "category": "Monetary & Credit Reference Rates",
       "label": "U.S. 2-Year Treasury Constant Maturity Yield",
-      "current_value": "4.63%",
-      "numeric_value": 0.0463,
+      "current_value": "4.72%",
+      "numeric_value": 0.0472,
       "unit_type": "rate_decimal",
       "source_agency": "U.S. Department of the Treasury",
-      "effective_period": "U.S. Treasury Par Curve (11/23/2026)",
+      "effective_period": "U.S. Treasury Par Curve (12/14/2026)",
       "statutory_citation": "U.S. Department of the Treasury Daily Par Yield Curve",
       "applicable_engines": [
         "BI-01",
@@ -5702,11 +5780,11 @@
       "parameter_key": "US_30YR_TREASURY",
       "category": "Monetary & Credit Reference Rates",
       "label": "U.S. 30-Year Treasury Constant Maturity Long Bond Yield",
-      "current_value": "5.29%",
-      "numeric_value": 0.0529,
+      "current_value": "5.24%",
+      "numeric_value": 0.0524,
       "unit_type": "rate_decimal",
       "source_agency": "U.S. Department of the Treasury",
-      "effective_period": "U.S. Treasury Par Curve (11/23/2026)",
+      "effective_period": "U.S. Treasury Par Curve (12/14/2026)",
       "statutory_citation": "U.S. Department of the Treasury Daily Par Yield Curve",
       "applicable_engines": [
         "BI-19",
@@ -5722,11 +5800,11 @@
       "parameter_key": "US_5YR_TREASURY",
       "category": "Monetary & Credit Reference Rates",
       "label": "U.S. 5-Year Treasury Constant Maturity Yield",
-      "current_value": "4.74%",
-      "numeric_value": 0.0474,
+      "current_value": "4.70%",
+      "numeric_value": 0.047,
       "unit_type": "rate_decimal",
       "source_agency": "U.S. Department of the Treasury",
-      "effective_period": "U.S. Treasury Par Curve (11/23/2026)",
+      "effective_period": "U.S. Treasury Par Curve (12/14/2026)",
       "statutory_citation": "U.S. Department of the Treasury Daily Par Yield Curve",
       "applicable_engines": [
         "BI-17",
@@ -5760,5 +5838,5 @@
       ]
     }
   },
-  "last_live_gov_hydration_utc": "2026-11-24T01:06:09.390289+00:00"
+  "last_live_gov_hydration_utc": "2026-12-15T10:03:19.794968+00:00"
 }
