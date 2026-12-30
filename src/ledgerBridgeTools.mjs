@@ -48,7 +48,7 @@ export function verifyLocalTrialBalanceTieOut(rawLedgerData) {
     total_credits_usd: totalCredits,
     out_of_balance_variance_usd: variance,
     is_in_balance: Math.abs(variance) <= 1.0,
-    next_step: 'Call bridge_quickbooks_xero_trial_balance_to_engine to map accounts into any BI-01..BI-73 statutory solver.',
+    next_step: 'Call bridge_quickbooks_xero_trial_balance_to_engine to map accounts into any BI-01..BI-167 statutory solver.',
   };
 }
 
@@ -72,14 +72,14 @@ export function registerLedgerBridgeTools(server) {
   server.registerTool(
     'bridge_quickbooks_xero_trial_balance_to_engine',
     {
-      title: 'Bridge QuickBooks, Xero or NetSuite Trial Balance into BI-01..BI-73 Solvers (Cloud REST)',
+      title: 'Bridge QuickBooks, Xero or NetSuite Trial Balance into BI-01..BI-167 Solvers (Cloud REST)',
       description:
-        'Accepts raw QuickBooks Online CSV or quickbooks-mcp-server Report JSON, Xero CSV or @xeroapi/xero-mcp-server Trial Balance JSON, or NetSuite CSV; verifies Debits == Credits, rolls up US GAAP & IRC accounts, and executes any BI-01..BI-73 statutory solver (requires RAPIDAPI_KEY).',
+        'Accepts raw QuickBooks Online CSV or quickbooks-mcp-server Report JSON, Xero CSV or @xeroapi/xero-mcp-server Trial Balance JSON, or NetSuite CSV; verifies Debits == Credits, rolls up US GAAP & IRC accounts, and executes any BI-01..BI-167 statutory solver (requires RAPIDAPI_KEY).',
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         raw_ledger_data: z.any().optional().describe('Raw QuickBooks/Xero/NetSuite CSV text or MCP JSON object (omit to run built-in 22-account sample Trial Balance).'),
         source_format: z.string().default('auto').describe('auto, quickbooks_csv, quickbooks_mcp_json, xero_mcp_json, xero_csv, or netsuite_csv.'),
-        engine_code: z.string().default('BI-21').describe('Target solver (BI-01..BI-73), e.g. BI-21 (QoE), BI-01 (Borrowing Base), BI-07 (DCAA), BI-17 (ASC 842), BI-50 (R&D), BI-63 (ASC 740).'),
+        engine_code: z.string().default('BI-21').describe('Target solver (BI-01..BI-167), e.g. BI-21 (QoE), BI-01 (Borrowing Base), BI-07 (DCAA), BI-17 (ASC 842), BI-50 (R&D), BI-63 (ASC 740).'),
         jurisdiction: z.string().default('DE').describe('2-letter US State, DC, Territory, or US code.'),
         naics_or_sic: z.string().default('332710').describe('6-digit NAICS or 4-digit SIC code.'),
         override_inputs: z.record(z.any()).default({}).describe('Optional explicit parameter overrides merged after Chart-of-Accounts mapping.'),
@@ -99,11 +99,11 @@ export function registerLedgerBridgeTools(server) {
     {
       title: '1-Click Company, Ticker, EIN, Bank, Nonprofit or HTS -> Auto-Workpaper (Cloud REST)',
       description:
-        'Accepts a single Company Name, Stock Ticker, 9-Digit EIN, FDIC Bank Name/CERT, IRS Form 990 Nonprofit, Federal Contractor, or USITC HTS Tariff Code (plus optional QuickBooks/Xero CSV for private firms), auto-hydrates verified figures across SEC 10-K XBRL, FDIC Call Reports, DOL Form 5500, IRS Form 990, SEC Form D, USAspending, USITC HTS & KYB/OFAC watchlists, and executes the optimal BI-01..BI-73 CPU solver ($0.00 billed if no filing exists).',
+        'Accepts a single Company Name, Stock Ticker, 9-Digit EIN, FDIC Bank Name/CERT, IRS Form 990 Nonprofit, Federal Contractor, or USITC HTS Tariff Code (plus optional QuickBooks/Xero CSV for private firms), auto-hydrates verified figures across SEC 10-K XBRL, FDIC Call Reports, DOL Form 5500, IRS Form 990, SEC Form D, USAspending, USITC HTS & KYB/OFAC watchlists, and executes the optimal BI-01..BI-167 CPU solver ($0.00 billed if no filing exists).',
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         company_ticker_ein_or_name: z.string().default('CAT').describe('Company Name, Stock Ticker (CAT, AAPL), 9-Digit EIN, FDIC Bank Name/CERT, Nonprofit, or HTS Code (7208.10).'),
-        engine_code: z.string().default('AUTO').describe('AUTO (picks best report from detected public filings) or explicit BI-01..BI-73.'),
+        engine_code: z.string().default('AUTO').describe('AUTO (picks best report from detected public filings) or explicit BI-01..BI-167.'),
         jurisdiction: z.string().default('DE').describe('Fallback 2-letter US State, DC, Territory, or US code.'),
         naics_or_sic: z.string().default('').describe('Optional 6-digit NAICS or 4-digit SIC override.'),
         raw_ledger_data: z.any().optional().describe('Optional QuickBooks/Xero Trial Balance CSV/JSON for private non-filing companies.'),

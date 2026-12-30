@@ -7,8 +7,8 @@ export function registerResourcesAndPrompts(server) {
     'catalog-suites',
     'quantledger://catalog/suites',
     {
-      title: 'QuantLedger 73-Engine Statutory & Accounting Catalog',
-      description: 'Complete index of 10 suites and 73 deterministic accounting, tax, valuation, and credit calculation blueprints.',
+      title: 'QuantLedger 167-Engine Statutory & Accounting Catalog',
+      description: 'Complete index of 26 suites and 167 deterministic accounting, tax, valuation, and credit calculation blueprints.',
       mimeType: 'application/json',
     },
     async (uri) => ({

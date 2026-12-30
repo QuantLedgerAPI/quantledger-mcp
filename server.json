@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.QuantLedgerAPI/quantledger-cpa-accounting-gaap-asc842-irc-tax-409a-dcaa-sec-10-k-credit-finance",
-  "title": "QuantLedger 73-Engine CPA, GAAP, IRC Tax, Credit & SEC 10-K API",
-  "description": "73 CPA, GAAP, IRC Tax, 409A, DCAA, Credit & SEC 10-K calculation engines across 57 US jurisdictions",
-  "version": "2.9.5",
+  "title": "QuantLedger 167-Engine CPA, GAAP, IRC Tax, Credit & SEC 10-K API",
+  "description": "167 CPA, GAAP, IRC Tax, 409A, DCAA, Credit & SEC 10-K calculation engines across 57 US jurisdictions",
+  "version": "3.0.1",
   "websiteUrl": "https://rapidapi.com/quantledger/api/quantledger-73-engine-financial-and-statutory-api",
   "repository": {
     "url": "https://github.com/QuantLedgerAPI/quantledger-mcp",

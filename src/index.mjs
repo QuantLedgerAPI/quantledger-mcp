@@ -2,7 +2,7 @@
 /**
  * QuantLedger Open-Source MCP Server (`@modelcontextprotocol/sdk`)
  * - Executes US 57-jurisdiction corporate tax & apportionment math, live NY Fed `.gov`
- *   benchmark rate lookups, 1,012-NAICS / 1,184-SIC / 163-GICS crosswalks, 73-engine
+ *   benchmark rate lookups, 1,012-NAICS / 1,184-SIC / 163-GICS crosswalks, 167-engine
  *   statutory schema search, MCP Resources, and CPA/Audit MCP Prompts 100% locally with no API key.
  * - Connects to the QuantLedger REST API (`/v1/suites/{engine_code}/compute` and
  *   `/v1/company/credit-and-footnote-dossier`) when `RAPIDAPI_KEY` is configured.
@@ -39,21 +39,21 @@ const READONLY_OPENWORLD = {
 export function createQuantLedgerMcpServer() {
   const server = new McpServer({
     name: 'quantledger-mcp',
-    version: '2.9.5',
+    version: '3.0.1',
   });
 
-  // 1. Keyless Local Tool: Search & Inspect All 73 Blueprints
+  // 1. Keyless Local Tool: Search & Inspect All 167 Blueprints
   server.registerTool(
     'list_institutional_math_suites_73',
     {
-      title: 'Search & Inspect 73 CPA, GAAP, IRC Tax & Credit Blueprints (Keyless Local)',
+      title: 'Search & Inspect 167 CPA, GAAP, IRC Tax & Credit Blueprints (Keyless Local)',
       description:
-        'Runs locally with no API key required. Searches and inspects all 10 Institutional Suites and 73 deterministic CPA, FASB GAAP, IRC Tax, 409A Valuation, GovCon DCAA, CMS Medicare, CRE, M&A QoE, Customs, and Credit blueprints (BI-01 to BI-73, 292 laws), returning governing statutes, required input datasets, and output schedules.',
+        'Runs locally with no API key required. Searches and inspects all 26 Institutional Suites and 167 deterministic CPA, FASB GAAP, IRC Tax, 409A Valuation, GovCon DCAA, CMS Medicare, CRE, M&A QoE, Customs, and Credit blueprints (BI-01 to BI-167, 668 laws), returning governing statutes, required input datasets, and output schedules.',
       annotations: READONLY_LOCAL,
       inputSchema: {
-        suite_id: z.string().optional().describe('Optional suite-01 through suite-10 filter.'),
+        suite_id: z.string().optional().describe('Optional suite-01 through suite-26 filter.'),
         keyword: z.string().optional().describe('Optional statute or topic search keyword (e.g. ASC 842, 382, UBIT, DCAA, ERISA).'),
-        engine_code: z.string().optional().describe('Optional exact code (BI-01..BI-73) to inspect full schema.'),
+        engine_code: z.string().optional().describe('Optional exact code (BI-01..BI-167) to inspect full schema.'),
       },
     },
     async ({ suite_id, keyword, engine_code }) => ({
@@ -104,16 +104,16 @@ export function createQuantLedgerMcpServer() {
     })
   );
 
-  // 4. REST-Backed Cloud Solver Tool: Execute Any of the 73 Deterministic CPU Solvers
+  // 4. REST-Backed Cloud Solver Tool: Execute Any of the 167 Deterministic CPU Solvers
   server.registerTool(
     'execute_institutional_math_engine',
     {
       title: 'Execute Deterministic GAAP, IRC Tax, DCAA or Credit Math Engine (Cloud REST)',
       description:
-        'Executes any of the 73 deterministic quantitative & statutory accounting/finance engines (BI-01 to BI-73: ASC 842 leases, ASC 606 SSP, ASC 326 CECL, ASC 740, IRC Sec 382/174/41/409A/163j/280G, Form 990 UBIT, DCAA CAS 410/418 wrap rates, CMS RBRVS, Altman Z-Score, QoE EBITDA, 19 U.S.C. 1401a customs) across 57 US jurisdictions via QuantLedger REST API (requires RAPIDAPI_KEY).',
+        'Executes any of the 167 deterministic quantitative & statutory accounting/finance engines (BI-01 to BI-167: ASC 842 leases, ASC 606 SSP, ASC 326 CECL, ASC 740, IRC Sec 382/174/41/409A/163j/280G, Form 990 UBIT, DCAA CAS 410/418 wrap rates, CMS RBRVS, Altman Z-Score, QoE EBITDA, 19 U.S.C. 1401a customs) across 57 US jurisdictions via QuantLedger REST API (requires RAPIDAPI_KEY).',
       annotations: READONLY_OPENWORLD,
       inputSchema: {
-        engine_code: z.string().describe('Engine code from BI-01 through BI-73 (call list_institutional_math_suites_73 first to inspect inputs).'),
+        engine_code: z.string().describe('Engine code from BI-01 through BI-167 (call list_institutional_math_suites_73 first to inspect inputs).'),
         jurisdiction: z.string().default('DC').describe('2-letter US State, DC, PR, GU, VI, AS, MP, or US Federal code.'),
         naics_or_sic: z.string().default('541211').describe('6-digit NAICS, 4-digit SIC, or 8-digit GICS code.'),
         structured_inputs: z.record(z.any()).default({}).describe('Numeric key-value inputs (trial balance, lease schedule, cost pools, cap table). Pass {} for statutory baseline.'),

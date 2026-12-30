@@ -5,7 +5,7 @@ startCommand:
     properties:
       rapidApiKey:
         type: string
-        description: Optional for keyless local statutory/taxonomy/catalog tools; set RapidAPI key to execute remote 73-engine CPU solvers and SEC 10-K audits.
+        description: Optional for keyless local statutory/taxonomy/catalog tools; set RapidAPI key to execute remote 167-engine CPU solvers and SEC 10-K audits.
   commandFunction: |-
     (config) => ({
       command: 'node',
