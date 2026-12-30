@@ -39,7 +39,7 @@ const READONLY_OPENWORLD = {
 export function createQuantLedgerMcpServer() {
   const server = new McpServer({
     name: 'quantledger-mcp',
-    version: '3.0.1',
+    version: '3.1.0',
   });
 
   // 1. Keyless Local Tool: Search & Inspect All 167 Blueprints

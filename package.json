@@ -1,6 +1,6 @@
 {
   "name": "quantledger-mcp",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Open-source Model Context Protocol (@modelcontextprotocol/sdk) server with keyless US 57-jurisdiction corporate tax/rate math & NAICS/SIC/GICS crosswalks plus REST execution for 167 CPA, FASB GAAP, IRC Tax, 409A, QoE EBITDA, DCAA, Credit & SEC EDGAR 10-K calculation engines (668 laws).",
   "mcpName": "io.github.QuantLedgerAPI/quantledger-cpa-accounting-gaap-asc842-irc-tax-409a-dcaa-sec-10-k-credit-finance",
   "type": "module",
